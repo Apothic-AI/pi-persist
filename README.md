@@ -210,7 +210,9 @@ Two things are called "the switch", and they have different owners:
   turn itself on while the global default is off. Turning it on from a global off is refused with a
   reason rather than obeyed and silently lost.
 - The global default belongs to the operator: edit `settings.json` (or call `setPersistEnabled`) to
-  change it for every session. A hand edit takes effect on the next `/reload` or session start.
+  change it for every session. A hand edit takes effect when the extension next loads — on `/reload`,
+  or in a new process. A running process caches the value, so `/new` in that process does not re-read
+  it.
 
 `pi-persist list` prints the global default as well, so a missing clock is easy to explain.
 
